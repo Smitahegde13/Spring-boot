@@ -1,14 +1,18 @@
 package com.smita.Tasks.domain.dto;
 
-import java.util.List;
-import java.util.UUID;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-public record TaskListDto(
-        UUID id,
-        String title,
-        String description,
-        Integer count,
-        Double progress,
-        List<TaskDto> tasks
-) {
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class TaskListDto {
+    private Long id;
+    private String title;
+    private String description;
+    private List<TaskDto> tasks = new ArrayList<>();
 }

@@ -1,19 +1,21 @@
 package com.smita.Tasks.domain.dto;
 
-import com.smita.Tasks.domain.entities.TaskPriority;
-import com.smita.Tasks.domain.entities.TaskStatus;
+import com.smita.Tasks.domain.entities.Task;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
+import java.time.LocalDate;
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
 
-public record TaskDto(
-        UUID id,
-        String title,
-        String description,
-        LocalDateTime dueDate,
-        TaskPriority priority,
-        TaskStatus status
-) {
-
-
+public class TaskDto {
+    private Long id;
+    private String title;
+    private String description;
+    private boolean completed;
+    private Task.Priority priority;
+    private LocalDate dueDate;
+    private Long taskListId;
 }

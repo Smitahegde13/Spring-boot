@@ -1,49 +1,43 @@
 package com.smita.Tasks.domain.entities;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.smita.Tasks.domain.entities.TaskList;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
-import java.time.LocalDateTime;
-import java.util.UUID;
+import java.time.LocalDate;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-
 @Entity
 @Table(name = "tasks")
 public class Task {
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "id", updatable = false, nullable = false)
-    private UUID id;
 
-    @Column(name = "title", nullable = false)
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
     private String title;
 
-    @Column(name = "description")
     private String description;
 
-    @Column(name = "due_date")
-    private LocalDateTime dueDate;
+    private boolean completed = false;
 
-    @Column(name = "status", nullable = false)
-    private TaskStatus status;
+    @Enumerated(EnumType.STRING)
+    private Priority priority = Priority.MEDIUM;
 
-    @Column(name = "priority", nullable = false)
-    private TaskPriority priority;
+    private LocalDate dueDate;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "task_list_id")
+    @JsonBackReference
     private TaskList taskList;
 
-    @Column(name = "created", nullable = false)
-    private LocalDateTime created;
-
-    @Column(name = "updated", nullable = false)
-    private LocalDateTime updated;
-
+    public enum Priority {
+        HIGH, MEDIUM, LOW
+    }
 }
